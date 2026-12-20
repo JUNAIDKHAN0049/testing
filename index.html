@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLE by pmdc Junaid — Biochemistry MCQ Bank</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --border: #dbe3ee;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #10b981;
+      --bad-bg: #fef2f2;
+      --bad-bd: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #1e3a8a);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 16px; }
+    header .wrap {
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,.85);
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .sub { font-size: 0.9rem; opacity: .92; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    select, input, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #1e293b; }
+    button.danger { background: #b91c1c; }
+    button.danger:hover { background: #991b1b; }
+    .batches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      max-height: 120px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .batch-btn {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      background: #e2e8f0;
+      color: #0f172a;
+      border-radius: 6px;
+    }
+    .batch-btn.active { background: var(--primary); color: #fff; }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .q-text { font-size: 1.03rem; font-weight: 600; margin-bottom: 12px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      text-align: left;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+.q-text { font-size: 1.03rem; font-weight: 600; margin-bottom: 12px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      text-align: left;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-bd); color: #065f46; }
+    .opt.wrong { background: var(--bad-bg); border-color: var(--bad-bd); color: #991b1b; }
+    .exp {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: var(--ok-bd); background: var(--ok-bg); }
+    .exp.bad { border-left-color: var(--bad-bd); background: var(--bad-bg); }
+    .pager { display: flex; justify-content: space-between; gap: 10px; margin: 20px 0 40px; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal {
+      background: #fff;
+      color: var(--text);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+    .modal h2 { margin: 0 0 8px; }
+    .modal.cheat { border-top: 6px solid var(--bad-bd); }
+    .field { display: grid; gap: 6px; margin: 12px 0; }
+    .notice { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div>
+          <h1>NLE by pmdc Junaid</h1>
+          <div class="sub" id="headerSub">Biochemistry • Max 1,000 MCQs • 30 MCQs / Batch</div>
+        </div>
+        <img class="avatar" src="profile.jpg" alt="Junaid profile photo" onerror="this.style.display='none'" />
+      </div>
+      <div class="stats">
+        <div class="pill" id="statStudent">Student: --</div>
+        <div class="pill" id="statAnswered">Answered: 0 / 1000</div>
+        <div class="pill" id="statScore">Score: 0</div>
+        <div class="pill" id="statBatch">Batch: 1 / 34</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls">
+      <select id="topicFilter"><option value="ALL">All Topics</option></select>
+      <input id="searchInput" type="search" placeholder="Search keyword (e.g. Km, PFK-1, OTC, DNA)..." />
+      <button class="secondary" id="submitReportBtn" type="button">Send Score Email</button>
+      <button class="secondary" id="resetAllBtn" type="button">Finish &amp; New Attempt</button>
+    </section>
+
+    <div class="batches" id="batchBar"></div>
+    <div id="questionsContainer"></div>
+
+    <div class="pager">
+      <button id="prevBtn" type="button">Previous Batch</button>
+      <button id="nextBtn" type="button">Next Batch</button>
+    </div>
+  </main>
+
+  <!-- Student Start Gate -->
+  <div class="overlay" id="startGate">
+    <div class="modal">
+      <h2>Start NLE Biochemistry Test</h2>
+      <p class="sub" style="color:#475569;">Portal open karte hi alert jayega; tab change ya bahir jane par paper lock ho jayega.</p>
+      <div class="field">
+        <label for="studentName">Student Name</label>
+        <input id="studentName" type="text" placeholder="Apna naam likhein" required />
+      </div>
+      <div class="field">
+        <label for="studentEmail">Student Email</label>
+        <input id="studentEmail" type="email" placeholder="student@example.com" required />
+      </div>
+      <button id="startExamBtn" type="button" style="width:100%;">Start Paper &amp; Send Open Alert</button>
+      <div class="notice">Report recipient: Jshafique53@gmail.com</div>
+    </div>
+  </div>
+
+  <!-- Cheating Lock Overlay -->
+  <div class="overlay hidden" id="cheatLock">
+    <div class="modal cheat">
+      <h2 style="color:#991b1b;">tm cheating kr rhy ho</h2>
+      <p>Aap website se bahir gaye / tab change kiya, is liye aapka paper yahin lock kar diya gaya hai.</p>
+      <p id="cheatSummary" style="font-weight:600;"></p>
+      <div class="notice" id="reportStatus">Sending report to Jshafique53@gmail.com...</div>
+      <div class="actions-row">
+        <button class="danger" id="unlockNewAttemptBtn" type="button">Start New Attempt (Reset)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SUBJECT = "Biochemistry";
+      const MAX_MCQS = 1000;
+      const BATCH_SIZE = 30;
+      const TOTAL_BATCHES = Math.ceil(MAX_MCQS / BATCH_SIZE);
+      const STORAGE_KEY = "nle_pmdc_junaid_biochemistry_v4";
+      const ADMIN_EMAIL = "Jshafique53@gmail.com";
+
+      const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/Jshafique53@gmail.com";
+      const APPS_SCRIPT_WEBHOOK = "";
+      const EMAILJS_PUBLIC_KEY = "";
+      const EMAILJS_SERVICE_ID = "";
+      const EMAILJS_TEMPLATE_ID = "";
+
+      const BIOCHEMISTRY_BANK = [
+        { topic: "Enzymes", stem: "A competitive inhibitor is added to an enzyme-catalyzed reaction. How does it affect apparent Km and Vmax?", options: ["Decreases Vmax, unchanged Km", "Increases apparent Km, Vmax unchanged", "Decreases both Km and Vmax", "No effect on either"], answer: 1, explainRight: "Correct: Competitive inhibitors raise apparent Km while Vmax remains achievable.", explainWrong: "Incorrect: Lowered Vmax with unchanged Km indicates non-competitive inhibition." },
+        { topic: "Glycolysis", stem: "Which enzyme catalyzes the rate-limiting step of glycolysis and is inhibited by ATP and citrate?", options: ["Hexokinase", "Phosphofructokinase-1 (PFK-1)", "Aldolase", "Lactate dehydrogenase"], answer: 1, explainRight: "Correct: PFK-1 is the main pacemaker of glycolysis.", explainWrong: "Incorrect: Hexokinase is inhibited by G6P; PFK-1 is the key regulated step." },
+        { topic: "Lipids", stem: "Fasting hypoketotic hypoglycemia with elevated acylcarnitines points to which defect?", options: ["Gout", "Carnitine shuttle / beta-oxidation defect", "Cushing syndrome", "Wilson disease"], answer: 1, explainRight: "Correct: Impaired fatty acid oxidation prevents ketone production during fasting.", explainWrong: "Incorrect: Defective beta-oxidation causes hypoketotic hypoglycemia." },
+        { topic: "Urea Cycle", stem: "Hyperammonemia with elevated orotic acid and low BUN classically indicates:", options: ["OTC deficiency", "PKU", "Alkaptonuria", "Tay-Sachs disease"], answer: 0, explainRight: "Correct: Excess carbamoyl phosphate in OTC deficiency enters pyrimidine synthesis.", explainWrong: "Incorrect: OTC deficiency is the classic urea cycle defect with high orotic acid." },
+        { topic: "Vitamins", stem: "Wernicke encephalopathy with ataxia, confusion, and ophthalmoplegia is due to deficiency of:", options: ["Vitamin C", "Vitamin B1 (Thiamine)", "Vitamin D", "Biotin"], answer: 1, explainRight: "Correct: Thiamine deficiency impairs PDH, alpha-KGDH, and transketolase.", explainWrong: "Incorrect: Vitamin B1 (thiamine) deficiency causes Wernicke encephalopathy." },
+        { topic: "Molecular", stem: "Which enzyme synthesizes short RNA primers required for lagging-strand DNA synthesis?", options: ["Helicase", "Primase", "Ligase", "Gyrase"], answer: 1, explainRight: "Correct: Primase lays down RNA primers for DNA polymerase extension.", explainWrong: "Incorrect: Primase synthesizes RNA primers." },
+        { topic: "ETC", stem: "Which complex of the mitochondrial electron transport chain does NOT pump protons?", options: ["Complex I", "Complex II (succinate dehydrogenase)", "Complex III", "Complex IV"], answer: 1, explainRight: "Correct: Complex II oxidizes succinate without pumping protons.", explainWrong: "Incorrect: Complex II lacks proton-pumping activity." },
+        { topic: "Glycogen", stem: "Von Gierke disease is caused by deficiency of:", options: ["Glucose-6-phosphatase", "Maltase", "Myophosphorylase", "Branching enzyme"], answer: 0, explainRight: "Correct: Loss of glucose-6-phosphatase causes severe fasting hypoglycemia and hepatomegaly.", explainWrong: "Incorrect: Von Gierke is glucose-6-phosphatase deficiency." },
+        { topic: "Lipids", stem: "Which lipoprotein mediates reverse cholesterol transport back to the liver?", options: ["LDL", "HDL", "Chylomicron", "IDL"], answer: 1, explainRight: "Correct: HDL extracts peripheral cholesterol and returns it to the liver.", explainWrong: "Incorrect: HDL mediates reverse cholesterol transport." },
+        { topic: "Proteins", stem: "Which amino acid substitution causes sickling of hemoglobin S?", options: ["Glu6Val", "Val6Glu", "Lys6Glu", "His8Tyr"], answer: 0, explainRight: "Correct: Glu6Val on the beta-globin chain creates the hydrophobic patch.", explainWrong: "Incorrect: HbS mutation is Glu6Val." },
+        { topic: "Enzymes", stem: "Non-competitive inhibition on a Lineweaver-Burk plot produces:", options: ["Same y-intercept", "Higher y-intercept, same x-intercept", "Lower slope", "Parallel shift"], answer: 1, explainRight: "Correct: Lower Vmax raises 1/Vmax while Km is unchanged.", explainWrong: "Incorrect: Non-competitive inhibitors raise the y-intercept." },
+        { topic: "Purines", stem: "Lesch-Nyhan syndrome results from deficiency of:", options: ["ADA", "HGPRT", "Xanthine oxidase", "PRPP amidotransferase"], answer: 1, explainRight: "Correct: HGPRT deficiency impairs purine salvage and raises uric acid.", explainWrong: "Incorrect: Lesch-Nyhan is HGPRT deficiency." },
+        { topic: "Vitamins", stem: "Which vitamin is a required cofactor for gamma-carboxylation of clotting factors II, VII, IX, and X?", options: ["Vitamin E", "Vitamin K", "Vitamin A", "Niacin"], answer: 1, explainRight: "Correct: Vitamin K activates clotting factors via gamma-carboxylation.", explainWrong: "Incorrect: Vitamin K is required." },
+        { topic: "Buffers", stem: "Which buffer system is quantitatively most important in extracellular fluid?", options: ["Phosphate", "Bicarbonate / CO2", "Urate", "Lactate"], answer: 1, explainRight: "Correct: Open-system lung/kidney regulation makes bicarbonate primary.", explainWrong: "Incorrect: Bicarbonate/CO2 is primary in ECF." },
+        { topic: "Molecular", stem: "Which RNA polymerase transcribes mRNA precursors in eukaryotic nuclei?", options: ["Pol I", "Pol II", "Pol III", "Telomerase"], answer: 1, explainRight: "Correct: RNA polymerase II transcribes pre-mRNA.", explainWrong: "Incorrect: Pol II synthesizes mRNA precursors." },
+        { topic: "HMP Shunt", stem: "Which pathway is the primary source of NADPH for reductive biosynthesis?", options: ["Cori cycle", "Pentose phosphate pathway", "Beta-oxidation", "TCA cycle"], answer: 1, explainRight: "Correct: The oxidative HMP shunt generates NADPH.", explainWrong: "Incorrect: Pentose phosphate pathway supplies NADPH." },
+        { topic: "Lipids", stem: "Which drug class inhibits HMG-CoA reductase?", options: ["Fibrates", "Statins", "Niacin", "Ezetimibe"], answer: 1, explainRight: "Correct: Statins competitively inhibit HMG-CoA reductase.", explainWrong: "Incorrect: Statins target HMG-CoA reductase." },
+        { topic: "Amino Acids", stem: "Maple syrup urine disease impairs metabolism of:", options: ["Aromatic amino acids", "Branched-chain amino acids", "Acidic amino acids", "Basic amino acids"], answer: 1, explainRight: "Correct: Leucine, isoleucine, and valine ketoacids accumulate.", explainWrong: "Incorrect: Branched-chain amino acids are affected." },
+        { topic: "Signaling", stem: "Which second messengers are generated by phospholipase C cleavage of PIP2?", options: ["cAMP", "IP3 and DAG", "cGMP", "NO"], answer: 1, explainRight: "Correct: PLC cleaves PIP2 into IP3 and DAG.", explainWrong: "Incorrect: IP3 and DAG are produced." },
+        { topic: "Collagen", stem: "Copper-transport defect impairing lysyl oxidase describes:", options: ["Marfan syndrome", "Menkes disease", "Scurvy", "Alport syndrome"], answer: 1, explainRight: "Correct: Menkes disease impairs copper-dependent cross-linking.", explainWrong: "Incorrect: Menkes disease is the copper defect." },
+        { topic: "Carbs", stem: "Classic galactosemia is most commonly caused by deficiency of:", options: ["Galactokinase", "GALT", "Lactase", "Sucrase"], answer: 1, explainRight: "Correct: Galactose-1-phosphate uridyltransferase (GALT) deficiency.", explainWrong: "Incorrect: GALT deficiency causes classic galactosemia." },
+        { topic: "Heme", stem: "Lead poisoning inhibits which two enzymes of heme synthesis?", options: ["ALA synthase", "ALA dehydratase and ferrochelatase", "PBG deaminase", "Heme oxygenase"], answer: 1, explainRight: "Correct: Lead inhibits ALA dehydratase and ferrochelatase.", explainWrong: "Incorrect: Both ALA dehydratase and ferrochelatase are inhibited." },
+        { topic: "Vitamins", stem: "Megaloblastic anemia with elevated methylmalonic acid and neuropathy indicates:", options: ["Folate deficiency", "Vitamin B12 deficiency", "Vitamin B6 deficiency", "Vitamin B2 deficiency"], answer: 1, explainRight: "Correct: B12 is required for methylmalonyl-CoA mutase.", explainWrong: "Incorrect: Vitamin B12 deficiency causes MMA elevation." },
+        { topic: "DNA Repair", stem: "Which DNA repair pathway removes bulky pyrimidine dimers caused by UV light?", options: ["BER", "Nucleotide excision repair", "MMR", "NHEJ"], answer: 1, explainRight: "Correct: Nucleotide excision repair removes bulky UV lesions.", explainWrong: "Incorrect: Nucleotide excision repair fixes UV dimers." },
+        { topic: "Lipids", stem: "Which enzyme activates fatty acids to fatty acyl-CoA in the cytosol?", options: ["CPT-I", "Acyl-CoA synthetase", "HMG-CoA lyase", "LPL"], answer: 1, explainRight: "Correct: Thiokinase / acyl-CoA synthetase activates fatty acids.", explainWrong: "Incorrect: Acyl-CoA synthetase performs activation." },
+        { topic: "Fasting", stem: "During prolonged fasting (>24-48 h), which organ primarily supplies glucose?", options: ["Skeletal muscle", "Liver and kidney gluconeogenesis", "RBCs", "Adipose tissue"], answer: 1, explainRight: "Correct: Hepatic and renal gluconeogenesis sustain blood glucose.", explainWrong: "Incorrect: Liver and kidney gluconeogenesis supply glucose." },
+        { topic: "RBC", stem: "Heinz bodies and bite cells after oxidant drugs are associated with:", options: ["PK deficiency", "G6PD deficiency", "Spectrin defect", "Band 3 defect"], answer: 1, explainRight: "Correct: G6PD deficiency lowers NADPH in RBCs.", explainWrong: "Incorrect: G6PD deficiency causes oxidative hemolysis." },
+        { topic: "Nitrogen", stem: "Which molecule transports ammonia safely from muscle to liver in the glucose-alanine cycle?", options: ["Urea", "Alanine", "Creatinine", "Citrulline"], answer: 1, explainRight: "Correct: Alanine transports nitrogen to the liver.", explainWrong: "Incorrect: Alanine carries nitrogen in this cycle." },
+        { topic: "RNA", stem: "Which 5' mRNA modification protects transcripts from exonuclease degradation?", options: ["Poly-A tail", "7-methylguanosine cap", "Intron", "Codon"], answer: 1, explainRight: "Correct: The 5' cap protects mRNA stability.", explainWrong: "Incorrect: 7-methylguanosine cap protects the 5' end." },
+        { topic: "Insulin", stem: "Insulin activates glycogen synthesis primarily via:", options: ["Phosphorylation", "Dephosphorylation", "Proteolysis", "Ubiquitination"], answer: 1, explainRight: "Correct: Insulin promotes dephosphorylation/activation of glycogen synthase.", explainWrong: "Incorrect: Dephosphorylation activates glycogen synthase." }
+      ];
+
+let currentBatch = 1;
+      let ALL_MCQS = [];
+      let examStartedAt = 0;
+      let state = {
+        student: null,
+        attempts: 1,
+        answers: {},
+        cheated: false,
+        cheatReason: ""
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? Object.assign({ student: null, attempts: 1, answers: {}, cheated: false, cheatReason: "" }, JSON.parse(raw)) : state;
+        } catch { return state; }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function buildQuestionBank() {
+        const bank = [];
+        for (let b = 1; b <= TOTAL_BATCHES; b++) {
+          const start = (b - 1) * BATCH_SIZE + 1;
+          const end = Math.min(b * BATCH_SIZE, MAX_MCQS);
+          for (let id = start; id <= end; id++) {
+            const tpl = BIOCHEMISTRY_BANK[(id - 1) % BIOCHEMISTRY_BANK.length];
+            bank.push({
+              id, batch: b, subject: SUBJECT, topic: tpl.topic,
+              question: `Q${id} (${SUBJECT}): ${tpl.stem}`,
+              options: tpl.options, answer: tpl.answer,
+              explainRight: tpl.explainRight, explainWrong: tpl.explainWrong
+            });
+          }
+        }
+        return bank;
+      }
+
+      function getScoreSummary() {
+        const vals = Object.values(state.answers);
+        const answered = vals.length;
+        const score = vals.filter(v => v.isCorrect).length;
+        return { answered, score };
+      }
+
+      function buildMailtoHref(eventType) {
+        const { answered, score } = getScoreSummary();
+        const student = state.student || { name: "Unknown", email: "Unknown" };
+        const subject = encodeURIComponent(`NLE Biochemistry: ${eventType} - ${student.name}`);
+        const body = encodeURIComponent(
+          `Event: ${eventType}\nName: ${student.name}\nEmail: ${student.email}\nAttempt: #${state.attempts}\nScore: ${score} (${answered}/${MAX_MCQS})\nCheated: ${state.cheated ? "YES" : "NO"} (${state.cheatReason || "None"})\nTime: ${new Date().toISOString()}`
+        );
+        return `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+      }
+
+      function sendInstantBeacon(url, formData) {
+        try {
+          if (navigator.sendBeacon && window.location.protocol !== "file:") {
+            const params = new URLSearchParams();
+            for (const [k, v] of formData.entries()) params.append(k, String(v));
+            return navigator.sendBeacon(url, params);
+          }
+        } catch {}
+        return false;
+      }
+
+      async function sendEmailReport(eventType) {
+        const { answered, score } = getScoreSummary();
+        const student = state.student || { name: "Unknown", email: "Unknown" };
+        const statusEl = document.getElementById("reportStatus");
+        const nowText = new Date().toLocaleString("en-PK", { timeZone: "Asia/Karachi" });
+
+        const messageLine =
+          eventType === "EXAM_OPENED"
+            ? `${student.name} (${student.email}) ne NLE Biochemistry portal open kar liya hai.`
+            : `${student.name} (${student.email}) • Event: ${eventType} • Score: ${score} (${answered}/${MAX_MCQS}) • Cheated: ${state.cheated ? "YES" : "NO"}`;
+
+        const payloadObj = {
+          to: ADMIN_EMAIL,
+          alert_message: messageLine,
+          event: eventType,
+          student_name: student.name,
+          student_email: student.email,
+          attempt_number: state.attempts,
+          answered: `${answered}/${MAX_MCQS}`,
+          score,
+          cheated: state.cheated ? "YES" : "NO",
+          cheat_reason: state.cheatReason || "None",
+          timestamp_pkt: nowText
+        };
+
+        if (APPS_SCRIPT_WEBHOOK && window.location.protocol !== "file:") {
+          try {
+            fetch(APPS_SCRIPT_WEBHOOK, {
+              method: "POST",
+              mode: "no-cors",
+              keepalive: true,
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payloadObj)
+            }).catch(() => {});
+          } catch {}
+        }
+
+        let sent = false;
+        if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && window.location.protocol !== "file:") {
+          try {
+            const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                service_id: EMAILJS_SERVICE_ID,
+                template_id: EMAILJS_TEMPLATE_ID,
+                user_id: EMAILJS_PUBLIC_KEY,
+                template_params: Object.assign({ to_email: ADMIN_EMAIL }, payloadObj)
+              })
+            });
+            sent = res.ok;
+          } catch { sent = false; }
+        }
+
+        const formData = new FormData();
+        formData.append(
+          "_subject",
+          eventType === "EXAM_OPENED"
+            ? `PORTAL OPENED: ${student.name} (${student.email})`
+            : `NLE Biochemistry: ${eventType} - ${student.name}`
+        );
+        formData.append("_captcha", "false");
+        formData.append("_template", "table");
+        Object.entries(payloadObj).forEach(([k, v]) => formData.append(k, String(v)));
+
+        if (!sent && FORMSUBMIT_ENDPOINT && window.location.protocol !== "file:") {
+          try {
+            const res = await fetch(FORMSUBMIT_ENDPOINT, {
+              method: "POST",
+              body: formData,
+              keepalive: true
+            });
+            sent = res.ok;
+          } catch {
+            sent = sendInstantBeacon(FORMSUBMIT_ENDPOINT.replace("/ajax/", "/"), formData);
+          }
+        }
+
+        if (eventType === "MANUAL_REPORT" && !sent) {
+          window.location.href = buildMailtoHref(eventType);
+          return;
+        }
+
+        if (statusEl) {
+          const fallbackLink = `<a href="${buildMailtoHref(eventType)}">Open Gmail / Mail Fallback</a>`;
+          if (sent) {
+            statusEl.innerHTML = `Alert sent to ${ADMIN_EMAIL}: ${messageLine}`;
+          } else if (window.location.protocol === "file:") {
+            statusEl.innerHTML = `Local file:// se auto-email block hota hai; GitHub Pages par host karein ya ${fallbackLink}.`;
+          } else {
+            statusEl.innerHTML = `Auto-email pending/blocked for ${ADMIN_EMAIL}. ${fallbackLink}`;
+          }
+        }
+      }
+
+      function lockForCheating(reason) {
+        if (state.cheated || !state.student) return;
+        if (Date.now() - examStartedAt < 1500) return;
+        state.cheated = true;
+        state.cheatReason = reason;
+        saveState();
+
+        const { answered, score } = getScoreSummary();
+        document.getElementById("cheatSummary").textContent =
+          `${state.student.name} (${state.student.email}) • Attempt #${state.attempts} • Score: ${score} (${answered}/${MAX_MCQS})`;
+        document.getElementById("cheatLock").classList.remove("hidden");
+        sendEmailReport("CHEATING_LOCK");
+      }
+
+      function resetForNewAttempt() {
+        state.attempts = (state.attempts || 1) + 1;
+        state.answers = {};
+        state.cheated = false;
+        state.cheatReason = "";
+        saveState();
+        document.getElementById("cheatLock").classList.add("hidden");
+        render();
+      }
+
+function populateTopics() {
+        const select = document.getElementById("topicFilter");
+        const topics = [...new Set(BIOCHEMISTRY_BANK.map(t => t.topic))];
+        select.innerHTML = `<option value="ALL">All Topics</option>` + topics.map(t => `<option value="${t}">${t}</option>`).join("");
+      }
+
+      function renderBatchBar() {
+        const bar = document.getElementById("batchBar");
+        bar.innerHTML = "";
+        for (let b = 1; b <= TOTAL_BATCHES; b++) {
+          const start = (b - 1) * BATCH_SIZE + 1;
+          const end = Math.min(b * BATCH_SIZE, MAX_MCQS);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "batch-btn" + (b === currentBatch ? " active" : "");
+          btn.textContent = `B${b} (${start}-${end})`;
+          btn.addEventListener("click", () => { currentBatch = b; render(); });
+          bar.appendChild(btn);
+        }
+      }
+
+      function renderStats() {
+        const { answered, score } = getScoreSummary();
+        document.getElementById("statStudent").textContent = `Student: ${state.student ? state.student.name : "--"} (#${state.attempts})`;
+        document.getElementById("statAnswered").textContent = `Answered: ${answered} / ${MAX_MCQS}`;
+        document.getElementById("statScore").textContent = `Score: ${score}`;
+        document.getElementById("statBatch").textContent = `Batch: ${currentBatch} / ${TOTAL_BATCHES}`;
+        document.getElementById("prevBtn").disabled = currentBatch <= 1;
+        document.getElementById("nextBtn").disabled = currentBatch >= TOTAL_BATCHES;
+      }
+
+      function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        const topic = document.getElementById("topicFilter").value;
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        const start = (currentBatch - 1) * BATCH_SIZE;
+        const list = ALL_MCQS.slice(start, start + BATCH_SIZE).filter(item =>
+          (topic === "ALL" || item.topic === topic) &&
+          (!q || item.question.toLowerCase().includes(q) || item.topic.toLowerCase().includes(q))
+        );
+
+        container.innerHTML = "";
+        list.forEach(item => {
+          const saved = state.answers[item.id];
+          const card = document.createElement("article");
+          card.className = "q-card";
+          card.innerHTML = `<div class="q-meta"><span>${item.subject} • Batch ${item.batch} • ${item.topic}</span><span>PMDC NLE</span></div><div class="q-text">${item.question}</div>`;
+
+          const opts = document.createElement("div");
+          opts.className = "opts";
+          const exp = document.createElement("div");
+          exp.className = "exp";
+
+          item.options.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt";
+            btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+            if (saved || state.cheated) {
+              btn.disabled = true;
+              if (saved && idx === item.answer) btn.classList.add("correct");
+              if (saved && idx === saved.selected && !saved.isCorrect) btn.classList.add("wrong");
+            }
+            btn.addEventListener("click", () => {
+              if (state.cheated) return;
+              const isCorrect = idx === item.answer;
+              state.answers[item.id] = { selected: idx, isCorrect };
+              saveState();
+              renderStats();
+              opts.querySelectorAll("button").forEach((b, bIdx) => {
+                b.disabled = true;
+                if (bIdx === item.answer) b.classList.add("correct");
+                if (bIdx === idx && !isCorrect) b.classList.add("wrong");
+              });
+              exp.className = `exp show ${isCorrect ? "ok" : "bad"}`;
+              exp.innerHTML = `<strong>${isCorrect ? "Correct" : "Wrong"}:</strong> ${isCorrect ? item.explainRight : item.explainWrong}`;
+            });
+            opts.appendChild(btn);
+          });
+
+          if (saved) {
+            exp.className = `exp show ${saved.isCorrect ? "ok" : "bad"}`;
+            exp.innerHTML = `<strong>${saved.isCorrect ? "Correct" : "Wrong"}:</strong> ${saved.isCorrect ? item.explainRight : item.explainWrong}`;
+          }
+          card.append(opts, exp);
+          container.appendChild(card);
+        });
+      }
+
+      function render() { renderBatchBar(); renderStats(); renderQuestions(); }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        ALL_MCQS = buildQuestionBank();
+        state = loadState();
+        populateTopics();
+        render();
+
+        if (state.student) {
+          document.getElementById("startGate").classList.add("hidden");
+          examStartedAt = Date.now();
+        }
+        if (state.cheated && state.student) {
+          const { answered, score } = getScoreSummary();
+          document.getElementById("cheatSummary").textContent =
+            `${state.student.name} (${state.student.email}) • Attempt #${state.attempts} • Score: ${score} (${answered}/${MAX_MCQS})`;
+          document.getElementById("cheatLock").classList.remove("hidden");
+        }
+
+        document.getElementById("startExamBtn").addEventListener("click", () => {
+          const name = document.getElementById("studentName").value.trim();
+          const email = document.getElementById("studentEmail").value.trim();
+          if (!name || !email) return alert("Name aur email dono zaroori hain.");
+          state.student = { name, email };
+          state.cheated = false;
+          state.cheatReason = "";
+          examStartedAt = Date.now();
+          saveState();
+          document.getElementById("startGate").classList.add("hidden");
+          renderStats();
+          sendEmailReport("EXAM_OPENED");
+          setTimeout(() => {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            }
+          }, 400);
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) lockForCheating("Tab switched / app backgrounded");
+        });
+        window.addEventListener("blur", () => {
+          if (!document.getElementById("startGate").classList.contains("hidden")) return;
+          lockForCheating("Window lost focus");
+        });
+
+        document.getElementById("topicFilter").addEventListener("change", renderQuestions);
+        document.getElementById("searchInput").addEventListener("input", renderQuestions);
+        document.getElementById("prevBtn").addEventListener("click", () => { if (currentBatch > 1) { currentBatch--; render(); } });
+        document.getElementById("nextBtn").addEventListener("click", () => { if (currentBatch < TOTAL_BATCHES) { currentBatch++; render(); } });
+        document.getElementById("submitReportBtn").addEventListener("click", () => sendEmailReport("MANUAL_REPORT"));
+        document.getElementById("unlockNewAttemptBtn").addEventListener("click", resetForNewAttempt);
+        document.getElementById("resetAllBtn").addEventListener("click", () => {
+          sendEmailReport("ATTEMPT_FINISHED");
+          resetForNewAttempt();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
